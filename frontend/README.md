@@ -20,8 +20,9 @@ In order to connect this part to a backend api you will have to add the URI for 
 
 Set the Vercel project's **Root Directory** to `frontend` and **Node.js Version**
 to `24.x`. Use `npm ci` as the **Install Command**. The included `vercel.json`
-sets the build command to `npm run build`, serves the `build` directory, and
-rewrites client-side routes to `index.html`.
+sets the build command to `CI=false npm run build`, serves the `build`
+directory, and rewrites client-side routes to `index.html`. This keeps existing
+lint warnings visible without treating them as deployment errors.
 
 Set `REACT_APP_API_URL` to the public HTTPS URL of the separately deployed
 backend in Vercel's environment variables before deploying. The backend must
