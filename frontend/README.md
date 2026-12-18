@@ -7,8 +7,28 @@ This project features the frontend portion for a website made for users to inter
 
 This project requires node/npm to run correctly.
 
-In order to connect this part to a backend api you will have to add the URI for it in a .env folder:
+Install the frontend dependencies with `npm ci`.
+
+Styles are compiled with Dart Sass (`sass`), not the unsupported native
+`node-sass` package. Create React App 5 uses Webpack 5 to support modern Node.js
+without enabling legacy OpenSSL algorithms.
+
+In order to connect this part to a backend api you will have to add the URI for it in a .env file:
 `REACT_APP_API_URL=BackendURI`
+
+## Vercel deployment
+
+Set the Vercel project's **Root Directory** to `frontend` and **Node.js Version**
+to `24.x`. Use `npm ci` as the **Install Command**. The included `vercel.json`
+sets the build command to `CI=false npm run build`, serves the `build`
+directory, and rewrites client-side routes to `index.html`. This keeps existing
+lint warnings visible without treating them as deployment errors.
+
+Set `REACT_APP_API_URL` to the public HTTPS URL of the separately deployed
+backend in Vercel's environment variables before deploying. The backend must
+allow requests from the frontend's Vercel domain through its CORS configuration.
+Redeploy after changing environment variables because they are embedded at
+build time.
 
 ## Available Scripts
 
